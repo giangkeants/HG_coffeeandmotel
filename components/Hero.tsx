@@ -2,8 +2,11 @@ import Image from 'next/image';
 import { site, telHref, zaloHref, messengerHref } from '@/data/site';
 import { PhoneIcon, ZaloIcon, MessengerIcon, MapPinIcon, ClockIcon, BedIcon } from './icons';
 import { LogoMark } from './Logo';
+import type { Dict } from '@/lib/i18n';
 
-export function Hero() {
+type Props = { t: Dict };
+
+export function Hero({ t }: Props) {
   return (
     <section
       id="home"
@@ -13,7 +16,7 @@ export function Hero() {
       <div className="absolute inset-0 -z-10">
         <Image
           src="/images/cafe/bg.jpg"
-          alt="Mặt tiền Hương Giang Coffee and Motel buổi tối với ánh đèn vàng ấm"
+          alt={`${t.contact.mapTitlePrefix} ${site.name}`}
           fill
           priority
           sizes="100vw"
@@ -27,14 +30,14 @@ export function Hero() {
         className="pointer-events-none absolute left-6 top-1/2 hidden -translate-y-1/2 -rotate-90 text-[10px] font-semibold uppercase tracking-[0.4em] text-cream-100/55 lg:block"
         aria-hidden="true"
       >
-        Est. An Giang · Núi Sập · Thoại Sơn
+        {t.hero.decorRotated}
       </span>
 
       <span
         className="pointer-events-none absolute right-8 top-28 hidden text-[10px] font-mono tracking-[0.18em] text-cream-100/55 lg:block"
         aria-hidden="true"
       >
-        N 10.260613° · E 105.257912°
+        N {site.geo.lat.toFixed(6)}° · E {site.geo.lng.toFixed(6)}°
       </span>
 
       <div className="container-x relative grid min-h-[92vh] gap-10 py-24 text-cream-50 lg:grid-cols-12 lg:items-center lg:py-28">
@@ -45,11 +48,11 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cream-200 opacity-75" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cream-200" />
               </span>
-              Đang mở cửa
+              {t.common.openNow}
             </span>
             <span className="hidden h-px flex-1 bg-cream-50/25 sm:block" />
             <span className="hidden text-[11px] font-medium uppercase tracking-[0.22em] text-cream-100/70 sm:inline">
-              {site.tagline}
+              {t.hero.eyebrow}
             </span>
           </div>
 
@@ -57,11 +60,10 @@ export function Hero() {
             id="hero-title"
             className="mt-7 max-w-4xl font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl md:text-7xl xl:text-[88px] animate-fade-up"
           >
-            Nghỉ ngơi thật <span className="italic font-light text-cream-200">êm</span>,
-            <br />
-            cà phê thật{' '}
+            {t.hero.headlineLine1} <span className="italic font-light text-cream-200">{t.hero.headlineEm1}</span>
+            {t.hero.headlineConn}{' '}
             <span className="relative inline-block">
-              <span className="italic font-light text-cream-200">đậm đà</span>
+              <span className="italic font-light text-cream-200">{t.hero.headlineEm2}</span>
               <svg
                 viewBox="0 0 240 14"
                 className="absolute -bottom-2 left-0 h-3 w-full text-cream-200/70"
@@ -76,21 +78,21 @@ export function Hero() {
                 />
               </svg>
             </span>
-            .
+            {t.hero.headlineEnd}
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg animate-fade-up">
-            {site.description}
+            {t.hero.description}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3 animate-fade-up">
             <a
               href={telHref}
               className="group btn bg-cream-50 text-coffee-900 hover:bg-cream-100"
-              aria-label={`Gọi ngay ${site.phoneDisplay}`}
+              aria-label={`${t.common.callShort} ${site.phoneDisplay}`}
             >
               <PhoneIcon className="h-4 w-4 transition-transform group-hover:-rotate-12" />
-              Gọi ngay
+              {t.common.callNow}
               <span className="ml-1 tabular-nums text-coffee-700">{site.phoneDisplay}</span>
             </a>
             <a
@@ -98,26 +100,26 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn bg-coffee-600 text-cream-50 hover:bg-coffee-700"
-              aria-label="Chat với chúng tôi qua Zalo"
+              aria-label={`${t.common.chatWithPrefix} ${t.common.zalo}`}
             >
               <ZaloIcon className="h-4 w-4" />
-              Chat Zalo
+              {t.common.chatZalo}
             </a>
             <a
               href={messengerHref}
               target="_blank"
               rel="noopener noreferrer"
               className="btn bg-coffee-400 text-cream-50 hover:bg-coffee-500"
-              aria-label="Nhắn tin Messenger với fanpage"
+              aria-label={`${t.common.chatWithPrefix} ${t.common.messenger}`}
             >
               <MessengerIcon className="h-4 w-4" />
-              Messenger
+              {t.common.messenger}
             </a>
             <a
               href="#rooms"
               className="btn-outline border-cream-50/40 !text-cream-50 hover:!bg-cream-50/10"
             >
-              Xem phòng →
+              {t.common.viewRoomsArrow}
             </a>
           </div>
 
@@ -125,22 +127,28 @@ export function Hero() {
             <div className="flex items-start gap-3 bg-cream-50/[0.04] p-4">
               <MapPinIcon className="mt-0.5 h-5 w-5 text-cream-200" />
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-cream-100/65">Vị trí</dt>
-                <dd className="font-medium">TT. Núi Sập · Thoại Sơn</dd>
+                <dt className="text-[11px] uppercase tracking-wider text-cream-100/65">
+                  {t.hero.statLocation}
+                </dt>
+                <dd className="font-medium">{t.hero.statLocationValue}</dd>
               </div>
             </div>
             <div className="flex items-start gap-3 bg-cream-50/[0.04] p-4">
               <BedIcon className="mt-0.5 h-5 w-5 text-cream-200" />
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-cream-100/65">Lễ tân</dt>
-                <dd className="font-medium">Phục vụ 24/7</dd>
+                <dt className="text-[11px] uppercase tracking-wider text-cream-100/65">
+                  {t.hero.statReception}
+                </dt>
+                <dd className="font-medium">{t.hero.statReceptionValue}</dd>
               </div>
             </div>
             <div className="flex items-start gap-3 bg-cream-50/[0.04] p-4">
               <ClockIcon className="mt-0.5 h-5 w-5 text-cream-200" />
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-cream-100/65">Quán cà phê</dt>
-                <dd className="font-medium">{site.hours.cafe}</dd>
+                <dt className="text-[11px] uppercase tracking-wider text-cream-100/65">
+                  {t.hero.statCafe}
+                </dt>
+                <dd className="font-medium">{t.site.cafeHours}</dd>
               </div>
             </div>
           </dl>
@@ -162,12 +170,10 @@ export function Hero() {
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-coffee-900/85 to-transparent p-5 text-cream-50">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-cream-100/85">
-                  Khoảnh khắc
+                  {t.hero.momentEyebrow}
                 </p>
-                <p className="mt-1 font-display text-lg leading-tight">
-                  Sảnh cà phê ấm
-                  <br />
-                  ngay tầng trệt
+                <p className="mt-1 font-display text-lg leading-tight whitespace-pre-line">
+                  {t.hero.momentTitle}
                 </p>
               </div>
             </div>
@@ -184,7 +190,7 @@ export function Hero() {
                 />
               </div>
               <p className="mt-2 px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-coffee-700">
-                Phòng nghỉ · Cà phê
+                {t.hero.polaroidLabel}
               </p>
             </div>
 
@@ -219,10 +225,10 @@ export function Hero() {
 
       <a
         href="#about"
-        aria-label="Cuộn xuống phần giới thiệu"
+        aria-label={t.hero.scrollDownAria}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[11px] font-medium uppercase tracking-[0.28em] text-cream-100/80 transition-opacity hover:text-cream-50 md:inline-flex"
       >
-        <span>Cuộn xuống</span>
+        <span>{t.hero.scrollDown}</span>
         <svg
           viewBox="0 0 24 24"
           fill="none"

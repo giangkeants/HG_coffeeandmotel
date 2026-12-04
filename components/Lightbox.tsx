@@ -4,12 +4,14 @@ import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import type { GalleryItem } from '@/data/gallery';
 import { ArrowLeftIcon, ArrowRightIcon, XIcon } from './icons';
+import type { Dict } from '@/lib/i18n';
 
 type Props = {
   items: GalleryItem[];
+  t: Dict;
 };
 
-export function Lightbox({ items }: Props) {
+export function Lightbox({ items, t }: Props) {
   const [index, setIndex] = useState<number | null>(null);
 
   const close = useCallback(() => setIndex(null), []);
@@ -37,36 +39,47 @@ export function Lightbox({ items }: Props) {
 
   useEffect(() => {
     if (index === null) return;
+    const body = document.body;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const originalOverflow = body.style.overflow;
+    const originalPaddingRight = body.style.paddingRight;
+
+    body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowLeft') prev();
       if (e.key === 'ArrowRight') next();
     };
     document.addEventListener('keydown', onKey);
-    const original = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = original;
+      body.style.overflow = originalOverflow;
+      body.style.paddingRight = originalPaddingRight;
     };
   }, [index, close, prev, next]);
 
   if (index === null) return null;
   const item = items[index];
   if (!item) return null;
+  const alt = t.galleryAlt[item.id];
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Ảnh ${index + 1} / ${items.length}: ${item.alt}`}
+      aria-label={`${alt} (${index + 1} / ${items.length})`}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-coffee-900/95 p-4 animate-fade-in"
       onClick={close}
     >
       <button
         type="button"
         onClick={close}
-        aria-label="Đóng"
+        aria-label={t.common.close}
         className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-cream-50/10 text-cream-50 backdrop-blur transition-colors hover:bg-cream-50/20"
       >
         <XIcon className="h-5 w-5" />
@@ -78,7 +91,7 @@ export function Lightbox({ items }: Props) {
           e.stopPropagation();
           prev();
         }}
-        aria-label="Ảnh trước"
+        aria-label={t.common.close}
         className="absolute left-2 top-1/2 hidden -translate-y-1/2 sm:flex h-11 w-11 items-center justify-center rounded-full bg-cream-50/10 text-cream-50 backdrop-blur transition-colors hover:bg-cream-50/20"
       >
         <ArrowLeftIcon className="h-5 w-5" />
@@ -90,7 +103,7 @@ export function Lightbox({ items }: Props) {
           e.stopPropagation();
           next();
         }}
-        aria-label="Ảnh sau"
+        aria-label={t.common.next}
         className="absolute right-2 top-1/2 hidden -translate-y-1/2 sm:flex h-11 w-11 items-center justify-center rounded-full bg-cream-50/10 text-cream-50 backdrop-blur transition-colors hover:bg-cream-50/20"
       >
         <ArrowRightIcon className="h-5 w-5" />
@@ -104,7 +117,7 @@ export function Lightbox({ items }: Props) {
           <Image
             key={item.id}
             src={item.src}
-            alt={item.alt}
+            alt={alt}
             fill
             sizes="(min-width: 1024px) 1024px, 100vw"
             className="object-contain"
@@ -112,7 +125,7 @@ export function Lightbox({ items }: Props) {
           />
         </div>
         <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-cream-100/90">
-          <span>{item.alt}</span>
+          <span>{alt}</span>
           <span className="tabular-nums text-cream-100/70">
             {index + 1} / {items.length}
           </span>
@@ -123,7 +136,7 @@ export function Lightbox({ items }: Props) {
             type="button"
             onClick={prev}
             className="flex h-10 w-10 items-center justify-center rounded-full bg-cream-50/10 text-cream-50"
-            aria-label="Ảnh trước"
+            aria-label="←"
           >
             <ArrowLeftIcon className="h-5 w-5" />
           </button>
@@ -131,7 +144,7 @@ export function Lightbox({ items }: Props) {
             type="button"
             onClick={next}
             className="flex h-10 w-10 items-center justify-center rounded-full bg-cream-50/10 text-cream-50"
-            aria-label="Ảnh sau"
+            aria-label="→"
           >
             <ArrowRightIcon className="h-5 w-5" />
           </button>
