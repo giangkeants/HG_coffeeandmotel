@@ -1,8 +1,11 @@
 import { site, telHref, zaloHref, messengerHref, facebookHref } from '@/data/site';
 import { FacebookIcon, MessengerIcon, ZaloIcon, PhoneIcon } from '../icons';
 import { LogoMark } from '../Logo';
+import type { Dict } from '@/lib/i18n';
 
-export function MobileFooter() {
+type Props = { t: Dict };
+
+export function MobileFooter({ t }: Props) {
   return (
     <footer className="bg-coffee-900 px-5 pb-[calc(env(safe-area-inset-bottom)+96px)] pt-10 text-cream-100">
       <div className="flex items-center gap-3">
@@ -18,61 +21,63 @@ export function MobileFooter() {
       </div>
 
       <p className="mt-4 text-[13px] leading-relaxed text-cream-100/80">
-        Nhà nghỉ ấm cúng kết hợp quán cà phê tại TT. Núi Sập, Thoại Sơn — An Giang.
+        {t.site.descriptionShort}
       </p>
 
       <div className="mt-5 grid grid-cols-4 gap-2">
         <a
           href={telHref}
-          aria-label="Gọi điện"
+          aria-label={t.common.callShort}
           className="flex flex-col items-center gap-1 rounded-2xl bg-cream-50/10 py-3 text-[10px] font-medium text-cream-100 active:bg-cream-50/20"
         >
           <PhoneIcon className="h-4 w-4" />
-          Gọi
+          {t.common.callShort}
         </a>
         <a
           href={zaloHref}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Zalo"
+          aria-label={t.common.zalo}
           className="flex flex-col items-center gap-1 rounded-2xl bg-cream-50/10 py-3 text-[10px] font-medium text-cream-100 active:bg-cream-50/20"
         >
           <ZaloIcon className="h-4 w-4" />
-          Zalo
+          {t.common.zalo}
         </a>
         <a
           href={messengerHref}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Messenger"
+          aria-label={t.common.messenger}
           className="flex flex-col items-center gap-1 rounded-2xl bg-cream-50/10 py-3 text-[10px] font-medium text-cream-100 active:bg-cream-50/20"
         >
           <MessengerIcon className="h-4 w-4" />
-          Messenger
+          {t.common.messenger}
         </a>
         <a
           href={facebookHref}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Fanpage"
+          aria-label={t.common.fanpage}
           className="flex flex-col items-center gap-1 rounded-2xl bg-cream-50/10 py-3 text-[10px] font-medium text-cream-100 active:bg-cream-50/20"
         >
           <FacebookIcon className="h-4 w-4" />
-          Fanpage
+          {t.common.fanpage}
         </a>
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3 text-[12px]">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cream-200/70">
-            Giờ phục vụ
+            {t.footer.hours}
           </p>
-          <p className="mt-1.5 text-cream-100/85">{site.hours.reception}</p>
-          <p className="text-cream-100/70">Cà phê: {site.hours.cafe}</p>
+          <p className="mt-1.5 text-cream-100/85">{t.site.receptionHours}</p>
+          <p className="text-cream-100/70">
+            {t.footer.cafe}: {t.site.cafeHours}
+          </p>
         </div>
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cream-200/70">
-            Hotline
+            {t.footer.hotline}
           </p>
           <p className="mt-1.5 font-semibold text-cream-50 tabular-nums">{site.phoneDisplay}</p>
           <p className="text-cream-100/70">{site.email}</p>
@@ -82,7 +87,7 @@ export function MobileFooter() {
       <p className="mt-6 border-t border-cream-50/10 pt-4 text-center text-[11px] text-cream-100/60">
         © {new Date().getFullYear()} {site.name}
         <br />
-        {site.address}
+        {t.site.address}
       </p>
     </footer>
   );

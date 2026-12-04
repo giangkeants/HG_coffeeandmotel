@@ -1,51 +1,58 @@
+export type AmenityId = 'ac' | 'wifi' | 'cable-tv' | 'hot-water';
+
+export type RoomId = 'standard-double' | 'deluxe-twin' | 'family-suite';
+
 export type Room = {
-  id: string;
-  name: string;
-  type: string;
+  id: RoomId;
   pricePerNight: number;
-  capacity: string;
   size: string;
-  amenities: string[];
+  amenityIds: AmenityId[];
   image: string;
-  blurDataURL?: string;
+  capacity: number;
+  bedCount: number;
+  gallery: string[];
+  imageIllustrative: boolean;
 };
 
 export const rooms: Room[] = [
   {
     id: 'standard-double',
-    name: 'Phòng Standard',
-    type: 'Giường đôi',
     pricePerNight: 200_000,
-    capacity: '1 – 2 khách',
     size: '16 m²',
-    amenities: ['Máy lạnh', 'Wifi tốc độ cao', 'TV cáp', 'Nước nóng'],
-    image:
-      '/images/rooms/2people.jpg',
+    amenityIds: ['ac', 'wifi', 'cable-tv', 'hot-water'],
+    image: '/images/rooms/2people.jpg',
+    capacity: 2,
+    bedCount: 1,
+    gallery: ['/images/rooms/2people.jpg', '/images/rooms/2people_1.jpg'],
+    imageIllustrative: false,
   },
   {
     id: 'deluxe-twin',
-    name: 'Phòng Deluxe',
-    type: 'Hai giường đơn',
     pricePerNight: 300_000,
-    capacity: '2 – 3 khách',
     size: '22 m²',
-    amenities: ['Máy lạnh', 'Wifi tốc độ cao', 'TV cáp', 'Nước nóng'],
-    image:
-      'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=70',
+    amenityIds: ['ac', 'wifi', 'cable-tv', 'hot-water'],
+    image: '/images/rooms/2people_1.jpg',
+    capacity: 3,
+    bedCount: 2,
+    gallery: ['/images/rooms/2people_1.jpg'],
+    imageIllustrative: true,
   },
   {
     id: 'family-suite',
-    name: 'Phòng Family',
-    type: 'Giường tầng',
     pricePerNight: 500_000,
-    capacity: '3 – 4 khách',
     size: '28 m²',
-    amenities: ['Máy lạnh', 'Wifi tốc độ cao', 'TV cáp', 'Nước nóng'],
-    image:
-      '/images/rooms/8people.jpg',
+    amenityIds: ['ac', 'wifi', 'cable-tv', 'hot-water'],
+    image: '/images/rooms/8people.jpg',
+    capacity: 4,
+    bedCount: 2,
+    gallery: ['/images/rooms/8people.jpg'],
+    imageIllustrative: false,
   },
 ];
 
-export function formatVND(value: number): string {
-  return value.toLocaleString('vi-VN') + 'đ';
+export function formatPrice(value: number, locale: 'vi' | 'en'): string {
+  if (locale === 'vi') {
+    return value.toLocaleString('vi-VN') + 'đ';
+  }
+  return value.toLocaleString('en-US') + ' VND';
 }

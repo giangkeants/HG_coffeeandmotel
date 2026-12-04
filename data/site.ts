@@ -1,31 +1,39 @@
+function publicOrigin(value: string | undefined): string {
+  try {
+    const url = new URL(value || 'https://huong-giang-cafe-motel.vercel.app');
+    if (!['https:', 'http:'].includes(url.protocol)) throw new Error('Invalid origin');
+    return url.origin;
+  } catch {
+    return 'https://huong-giang-cafe-motel.vercel.app';
+  }
+}
+
 export const site = {
   name: 'Hương Giang Coffee and Motel',
   shortName: 'Hương Giang',
-  tagline: 'Nhà nghỉ ấm cúng • Cà phê thơm mỗi sáng',
-  description:
-    'Hương Giang Coffee and Motel — nhà nghỉ ấm cúng kết hợp quán cà phê ngay mặt tiền tại thị trấn Núi Sập, mang đến chỗ nghỉ thoải mái và những ly cà phê đậm đà cho hành trình của bạn.',
-  url: 'https://huong-giang-cafe-motel.vercel.app',
-  ogImage:
-    'https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=1200&q=80',
+  url: publicOrigin(process.env.NEXT_PUBLIC_SITE_URL),
+  ogImage: '/og',
 
-  // Liên hệ
   phone: '02963711688',
   phoneDisplay: '0296 371 1688',
-  // Số dùng cho zalo.me — bỏ số 0 đầu, thêm 84
   zaloPhone: '842963711688',
 
-  email: 'hello@huonggiangcafemotel.vn',
-  address: 'Đường tỉnh 943, TT. Núi Sập, H. Thoại Sơn, T. An Giang',
+  // Publish an email only after its destination has been verified by the owner.
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'huonggiangcoffeeandhotel@gmail.com',
 
-  // Toạ độ thực tế của quán (dùng cho Google Maps embed)
+  address: {
+    vi: 'Đường tỉnh 943, Núi Sập, An Giang',
+    en: 'Provincial Road 943, Nui Sap, An Giang, Vietnam',
+  },
+  hours: {
+    reception: '24/7',
+    cafe: '06:00 – 18:30',
+  },
+  timeZone: 'Asia/Ho_Chi_Minh',
+
   geo: {
     lat: 10.2606131,
     lng: 105.2579117,
-  },
-
-  hours: {
-    cafe: '06:00 – 18:30 hằng ngày',
-    reception: 'Lễ tân 24/7',
   },
 
   social: {
@@ -35,10 +43,8 @@ export const site = {
     instagram: '',
   },
 
-  // URL Google Maps gốc (mở app/website)
   mapsUrl: 'https://maps.app.goo.gl/wBJbmpv8JdnfDnYVA',
 
-  // URL nhúng iframe Google Maps (không cần API key)
   mapsEmbed:
     'https://www.google.com/maps?q=10.2606131,105.2579117&hl=vi&z=17&output=embed',
 } as const;

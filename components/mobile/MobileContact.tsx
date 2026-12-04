@@ -9,6 +9,7 @@ import {
   MailIcon,
   ClockIcon,
 } from '../icons';
+import type { Dict } from '@/lib/i18n';
 
 type QuickAction = {
   href: string;
@@ -19,52 +20,54 @@ type QuickAction = {
   external?: boolean;
 };
 
-const QUICK_ACTIONS: QuickAction[] = [
-  {
-    href: telHref,
-    label: 'Gọi điện',
-    sub: site.phoneDisplay,
-    Icon: PhoneIcon,
-    bg: 'bg-coffee-700 text-cream-50',
-  },
-  {
-    href: zaloHref,
-    label: 'Zalo',
-    sub: 'Chat ngay',
-    Icon: ZaloIcon,
-    bg: 'bg-coffee-600 text-cream-50',
-    external: true,
-  },
-  {
-    href: messengerHref,
-    label: 'Messenger',
-    sub: 'Phản hồi nhanh',
-    Icon: MessengerIcon,
-    bg: 'bg-coffee-400 text-cream-50',
-    external: true,
-  },
-  {
-    href: facebookHref,
-    label: 'Fanpage',
-    sub: 'Theo dõi tin mới',
-    Icon: FacebookIcon,
-    bg: 'bg-[#1877F2] text-white',
-    external: true,
-  },
-];
+type Props = { t: Dict };
 
-export function MobileContact() {
+export function MobileContact({ t }: Props) {
+  const QUICK_ACTIONS: QuickAction[] = [
+    {
+      href: telHref,
+      label: t.contact.quickActionLabels.call,
+      sub: site.phoneDisplay,
+      Icon: PhoneIcon,
+      bg: 'bg-coffee-700 text-cream-50',
+    },
+    {
+      href: zaloHref,
+      label: t.contact.quickActionLabels.zalo,
+      sub: t.contact.chatNow,
+      Icon: ZaloIcon,
+      bg: 'bg-coffee-600 text-cream-50',
+      external: true,
+    },
+    {
+      href: messengerHref,
+      label: t.contact.quickActionLabels.messenger,
+      sub: t.contact.fastReply,
+      Icon: MessengerIcon,
+      bg: 'bg-coffee-400 text-cream-50',
+      external: true,
+    },
+    {
+      href: facebookHref,
+      label: t.contact.quickActionLabels.fanpage,
+      sub: t.contact.followNews,
+      Icon: FacebookIcon,
+      bg: 'bg-[#1877F2] text-white',
+      external: true,
+    },
+  ];
+
   return (
     <section id="m-contact" className="bg-coffee-50 px-4 pb-12 pt-10">
       <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-coffee-500">
-        Liên hệ
+        {t.contact.eyebrow}
       </p>
       <h2 className="mt-2 font-display text-3xl leading-[1.1] text-coffee-900">
-        Đặt phòng hoặc <br />
-        ghé <span className="italic text-coffee-700">quán nhé</span>?
+        {t.contact.titleMobileLine1} <br />
+        {t.contact.titleMobileLine2} <span className="italic text-coffee-700">{t.contact.titleMobileEm}</span>
       </h2>
       <p className="mt-2 text-[14px] leading-relaxed text-coffee-700/90">
-        Hỗ trợ 24/7. Chọn cách tiện nhất với bạn.
+        {t.contact.descriptionMobile}
       </p>
 
       <div className="mt-5 grid grid-cols-2 gap-2.5">
@@ -95,7 +98,7 @@ export function MobileContact() {
 
       <div className="mt-4 overflow-hidden rounded-3xl border border-coffee-200/70 shadow-soft">
         <iframe
-          title={`Bản đồ ${site.name}`}
+          title={`${t.contact.mapTitlePrefix} ${site.name}`}
           src={site.mapsEmbed}
           width="100%"
           height="280"
@@ -116,13 +119,13 @@ export function MobileContact() {
             </span>
             <span className="leading-tight">
               <span className="block text-[10px] uppercase tracking-wider text-coffee-500">
-                Địa chỉ
+                {t.common.address}
               </span>
-              <span className="block text-[13px] font-semibold">{site.address}</span>
+              <span className="block text-[13px] font-semibold">{t.site.address}</span>
             </span>
           </span>
           <span className="rounded-full bg-coffee-700 px-3 py-1.5 text-[11px] font-semibold text-cream-50">
-            Mở Maps
+            {t.common.openMaps}
           </span>
         </a>
       </div>
@@ -133,9 +136,11 @@ export function MobileContact() {
             <ClockIcon className="h-4 w-4" />
           </span>
           <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-wider text-coffee-500">Giờ phục vụ</p>
-            <p className="text-[13px] font-semibold text-coffee-900">{site.hours.reception}</p>
-            <p className="text-[12px] text-coffee-700/85">Quán cà phê: {site.hours.cafe}</p>
+            <p className="text-[10px] uppercase tracking-wider text-coffee-500">{t.common.hours}</p>
+            <p className="text-[13px] font-semibold text-coffee-900">{t.site.receptionHours}</p>
+            <p className="text-[12px] text-coffee-700/85">
+              {t.common.cafe}: {t.site.cafeHours}
+            </p>
           </div>
         </li>
         <li>
@@ -147,10 +152,10 @@ export function MobileContact() {
               <MailIcon className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] uppercase tracking-wider text-coffee-500">Email</p>
+              <p className="text-[10px] uppercase tracking-wider text-coffee-500">{t.common.email}</p>
               <p className="truncate text-[13px] font-semibold text-coffee-900">{site.email}</p>
             </div>
-            <span className="text-[11px] font-semibold text-coffee-700">Gửi</span>
+            <span className="text-[11px] font-semibold text-coffee-700">{t.common.send}</span>
           </a>
         </li>
       </ul>

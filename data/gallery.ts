@@ -1,86 +1,29 @@
+export type GalleryId =
+  | 'cafe-bar'
+  | 'cafe-latte'
+  | 'room-bed'
+  | 'cafe-table'
+  | 'room-deluxe'
+  | 'exterior-front'
+  | 'cafe-pour'
+  | 'room-family'
+  | 'cafe-corner';
+
 export type GalleryItem = {
-  id: string;
+  id: GalleryId;
   src: string;
-  alt: string;
   category: 'cafe' | 'room' | 'exterior';
   width: number;
   height: number;
+  alt?: { vi: string; en: string };
+  illustrative?: boolean;
 };
 
-const u = (id: string, w = 1400, q = 70) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=${q}`;
-
 export const gallery: GalleryItem[] = [
-  {
-    id: 'cafe-bar',
-    src: u('photo-1453614512568-c4024d13c247'),
-    alt: 'Quầy bar cà phê với đèn vàng ấm',
-    category: 'cafe',
-    width: 1400,
-    height: 933,
-  },
-  {
-    id: 'cafe-latte',
-    src: u('photo-1509042239860-f550ce710b93'),
-    alt: 'Ly latte art bên cửa sổ',
-    category: 'cafe',
-    width: 1400,
-    height: 1750,
-  },
-  {
-    id: 'room-bed',
-    src: u('photo-1505693416388-ac5ce068fe85'),
-    alt: 'Phòng nghỉ giường đôi gọn gàng',
-    category: 'room',
-    width: 1400,
-    height: 933,
-  },
-  {
-    id: 'cafe-table',
-    src: u('photo-1554118811-1e0d58224f24'),
-    alt: 'Góc ngồi cà phê với cây xanh',
-    category: 'cafe',
-    width: 1400,
-    height: 933,
-  },
-  {
-    id: 'room-deluxe',
-    src: u('photo-1631049307264-da0ec9d70304'),
-    alt: 'Phòng Deluxe với cửa sổ view phố',
-    category: 'room',
-    width: 1400,
-    height: 933,
-  },
-  {
-    id: 'exterior-front',
-    src: u('photo-1559599101-f09722fb4948'),
-    alt: 'Mặt tiền motel kết hợp quán cà phê buổi tối',
-    category: 'exterior',
-    width: 1400,
-    height: 933,
-  },
-  {
-    id: 'cafe-pour',
-    src: u('photo-1442512595331-e89e73853f31'),
-    alt: 'Pha cà phê thủ công bằng tay',
-    category: 'cafe',
-    width: 1400,
-    height: 933,
-  },
-  {
-    id: 'room-family',
-    src: u('photo-1566665797739-1674de7a421a'),
-    alt: 'Phòng Family rộng rãi cho cả gia đình',
-    category: 'room',
-    width: 1400,
-    height: 933,
-  },
-  {
-    id: 'cafe-corner',
-    src: u('photo-1559925393-8be0ec4767c8'),
-    alt: 'Góc đọc sách trong quán',
-    category: 'cafe',
-    width: 1400,
-    height: 933,
-  },
+  { id: 'cafe-bar', src: '/images/cafe/cafe.jpg', category: 'cafe', width: 1440, height: 1920, alt: { vi: 'Không gian quán với dãy đèn trang trí', en: 'Cafe seating beneath a canopy of lights' } },
+  { id: 'room-bed', src: '/images/rooms/2people.jpg', category: 'room', width: 1280, height: 960, alt: { vi: 'Phòng nghỉ giường đôi tại Hương Giang', en: 'A double room at Huong Giang' } },
+  { id: 'cafe-table', src: '/images/cafe/cafe_view.jpg', category: 'cafe', width: 1440, height: 1920, alt: { vi: 'Góc nhìn từ quán ra đường', en: 'The street view from the cafe' } },
+  { id: 'room-deluxe', src: '/images/rooms/2people_1.jpg', category: 'room', width: 964, height: 1280, alt: { vi: 'Một góc phòng nghỉ và cửa sổ', en: 'A room corner beside the window' } },
+  { id: 'exterior-front', src: '/images/cafe/bg.jpg', category: 'exterior', width: 1920, height: 1440, alt: { vi: 'Mặt tiền Hương Giang vào buổi tối', en: 'Huong Giang after dusk' } },
+  { id: 'room-family', src: '/images/rooms/8people.jpg', category: 'room', width: 1280, height: 960, alt: { vi: 'Không gian phòng dành cho nhóm', en: 'The shared room for a group stay' } },
 ];

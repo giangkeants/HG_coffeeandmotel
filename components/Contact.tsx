@@ -8,34 +8,37 @@ import {
   MailIcon,
   ClockIcon,
 } from './icons';
+import type { Dict } from '@/lib/i18n';
 
-export function Contact() {
+type Props = { t: Dict };
+
+export function Contact({ t }: Props) {
   return (
     <section id="contact" className="relative overflow-hidden bg-coffee-50 py-24 sm:py-28">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -left-12 -top-6 select-none font-display text-[200px] italic font-light leading-none text-coffee-700/[0.06] sm:text-[260px]"
       >
-        Hello
+        {t.contact.helloDecor}
       </span>
 
       <div className="container-x relative">
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-coffee-500">
-              Reach out
+              {t.contact.sectionTag}
             </span>
-            <p className="section-eyebrow mt-3">Liên hệ</p>
+            <p className="section-eyebrow mt-3">{t.contact.eyebrow}</p>
             <h2 className="mt-3 font-display text-4xl leading-[1.04] tracking-tight text-coffee-900 sm:text-5xl md:text-[56px]">
-              Đặt phòng hoặc
+              {t.contact.titleLine1}
               <br />
-              ghé <span className="italic font-light text-coffee-700">quán nhé?</span>
+              {t.contact.titleLine2}{' '}
+              <span className="italic font-light text-coffee-700">{t.contact.titleEm}</span>
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-base leading-relaxed text-coffee-700/95 sm:text-lg">
-              Lễ tân hỗ trợ 24/7. Gọi điện, nhắn Zalo hay Messenger — chúng tôi đều phản hồi nhanh
-              nhất có thể.
+              {t.contact.description}
             </p>
           </div>
         </div>
@@ -45,10 +48,10 @@ export function Contact() {
             <a
               href={telHref}
               className="group block overflow-hidden rounded-3xl bg-coffee-900 p-8 text-cream-50 shadow-soft transition-transform hover:-translate-y-1"
-              aria-label={`Gọi ngay ${site.phoneDisplay}`}
+              aria-label={`${t.common.callShort} ${site.phoneDisplay}`}
             >
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-cream-200/85">
-                Hotline · 24/7
+                {t.contact.hotline}
               </p>
               <p className="mt-3 font-display text-4xl tabular-nums leading-tight sm:text-5xl">
                 {site.phoneDisplay}
@@ -56,7 +59,7 @@ export function Contact() {
               <div className="mt-6 flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 text-sm text-cream-100/80">
                   <PhoneIcon className="h-4 w-4" />
-                  Bấm để gọi ngay
+                  {t.contact.callTap}
                 </span>
                 <span
                   aria-hidden="true"
@@ -71,30 +74,30 @@ export function Contact() {
               <ContactCard
                 href={zaloHref}
                 external
-                label="Zalo"
-                sub="Chat ngay"
+                label={t.contact.quickActionLabels.zalo}
+                sub={t.contact.chatNow}
                 icon={<ZaloIcon className="h-5 w-5" />}
                 tone="bg-coffee-700 text-cream-50"
               />
               <ContactCard
                 href={messengerHref}
                 external
-                label="Messenger"
-                sub="Phản hồi nhanh"
+                label={t.contact.quickActionLabels.messenger}
+                sub={t.contact.fastReply}
                 icon={<MessengerIcon className="h-5 w-5" />}
                 tone="bg-coffee-500 text-cream-50"
               />
               <ContactCard
                 href={facebookHref}
                 external
-                label="Fanpage"
-                sub="Theo dõi tin mới"
+                label={t.contact.quickActionLabels.fanpage}
+                sub={t.contact.followNews}
                 icon={<FacebookIcon className="h-5 w-5" />}
                 tone="bg-[#1877F2] text-white"
               />
               <ContactCard
                 href={`mailto:${site.email}`}
-                label="Email"
+                label={t.contact.quickActionLabels.email}
                 sub={site.email}
                 icon={<MailIcon className="h-5 w-5" />}
                 tone="bg-cream-50 text-coffee-900 ring-1 ring-coffee-200/80"
@@ -104,16 +107,16 @@ export function Contact() {
             <ul className="mt-4 divide-y divide-coffee-200/70 overflow-hidden rounded-2xl border border-coffee-200/70 bg-white/80">
               <InfoRow
                 icon={<MapPinIcon className="h-4 w-4" />}
-                label="Địa chỉ"
-                value={site.address}
+                label={t.contact.rowLabels.address}
+                value={t.site.address}
                 href={site.mapsUrl}
                 external
-                cta="Mở Maps"
+                cta={t.contact.rowLabels.mapsCta}
               />
               <InfoRow
                 icon={<ClockIcon className="h-4 w-4" />}
-                label="Giờ phục vụ"
-                value={`${site.hours.reception} · Quán: ${site.hours.cafe}`}
+                label={t.contact.rowLabels.hours}
+                value={`${t.site.receptionHours} · ${t.common.cafe}: ${t.site.cafeHours}`}
               />
             </ul>
           </div>
@@ -121,7 +124,7 @@ export function Contact() {
           <div className="relative lg:col-span-7">
             <div className="relative overflow-hidden rounded-[32px] border border-coffee-200/70 shadow-soft">
               <iframe
-                title={`Bản đồ ${site.name}`}
+                title={`${t.contact.mapTitlePrefix} ${site.name}`}
                 src={site.mapsEmbed}
                 width="100%"
                 height="560"
@@ -143,15 +146,15 @@ export function Contact() {
                   </span>
                   <span className="leading-tight">
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-coffee-600">
-                      Vị trí
+                      {t.common.location}
                     </span>
                     <span className="block text-sm font-semibold text-coffee-900">
-                      {site.address}
+                      {t.site.address}
                     </span>
                   </span>
                 </span>
                 <span className="hidden rounded-full bg-coffee-700 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream-50 sm:inline-block">
-                  Mở Maps →
+                  {t.contact.rowLabels.mapsCta} →
                 </span>
               </a>
             </div>
@@ -159,7 +162,7 @@ export function Contact() {
             <div className="mt-4 grid grid-cols-3 overflow-hidden rounded-2xl border border-coffee-200/70 bg-white/80 text-center text-[12px] text-coffee-700">
               <div className="border-r border-coffee-200/70 px-3 py-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-coffee-500">
-                  Toạ độ
+                  {t.common.coords}
                 </p>
                 <p className="mt-1 font-mono text-coffee-900 tabular-nums">
                   {site.geo.lat.toFixed(4)} / {site.geo.lng.toFixed(4)}
@@ -167,15 +170,15 @@ export function Contact() {
               </div>
               <div className="border-r border-coffee-200/70 px-3 py-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-coffee-500">
-                  Khu vực
+                  {t.common.area}
                 </p>
-                <p className="mt-1 font-medium text-coffee-900">TT. Núi Sập</p>
+                <p className="mt-1 font-medium text-coffee-900">{t.site.region}</p>
               </div>
               <div className="px-3 py-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-coffee-500">
-                  Tỉnh
+                  {t.common.province}
                 </p>
-                <p className="mt-1 font-medium text-coffee-900">An Giang</p>
+                <p className="mt-1 font-medium text-coffee-900">{t.site.province}</p>
               </div>
             </div>
           </div>
